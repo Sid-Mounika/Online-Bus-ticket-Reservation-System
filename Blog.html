@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .blog-container {
+            flex-grow: 1;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-post {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .blog-post:last-child {
+            border-bottom: none; /* Remove border from the last post */
+        }
+
+        .blog-post h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .blog-post .date {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .blog-post p {
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .blog-post img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 4px;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .back-button {
+          display: block;
+          margin: 20px auto;
+          padding: 10px 20px;
+          background-color: #007bff;
+          color: white;
+          text-decoration: none;
+          border-radius: 5px;
+          text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Our Blog</h1>
+    </div>
+
+    <div class="blog-container">
+
+        <div class="blog-post">
+            <h2>Tips for Comfortable Bus Travel</h2>
+            <div class="date">October 26, 2023</div>
+            <img src="blog1.jpg" alt="Comfortable Bus Travel">
+            <p>Long bus journeys can be tiring if you're not prepared. Here are some tips to make your bus travel more comfortable:...</p>
+            <ul>
+                <li>Choose a bus with comfortable seating and adequate legroom.</li>
+                <li>Bring a neck pillow and a blanket for added comfort.</li>
+                <li>Pack snacks and drinks to avoid getting hungry or thirsty.</li>
+                <li>Download movies, music, or e-books for entertainment.</li>
+                <li>Stay hydrated and take short walks during breaks.</li>
+            </ul>
+            <p>Following these tips will ensure you have a much more enjoyable bus trip!</p>
+        </div>
+
+        <div class="blog-post">
+            <h2>Exploring New Destinations by Bus</h2>
+            <div class="date">October 15, 2023</div>
+            <img src="blog2.jpg" alt="Exploring Destinations">
+            <p>Bus travel is a great way to explore new destinations on a budget. It allows you to see the countryside and experience the local culture in a way that flying doesn't. Here are some ideas for your next bus adventure:...</p>
+            <ul>
+                <li>Plan your route in advance and book your tickets online.</li>
+                <li>Research the places you want to visit and make a list of attractions.</li>
+                <li>Pack light and bring only the essentials.</li>
+                <li>Be open to new experiences and meeting new people.</li>
+            </ul>
+            <p>With a little planning, you can have an amazing time exploring new destinations by bus!</p>
+        </div>
+        <div class="blog-post">
+            <h2>Safety First: Bus Travel Safety Tips</h2>
+            <div class="date">October 02, 2023</div>
+            <img src="blog3.jpg" alt="Safety Travel">
+            <p>Your safety is our priority. While bus travel is generally safe, it's always good to take precautions. Here are some important safety tips to keep in mind:...</p>
+            <ul>
+                <li>Keep your valuables secure and within sight.</li>
+                <li>Be aware of your surroundings and report any suspicious activity.</li>
+                <li>Follow the bus driver's instructions and wear your seatbelt.</li>
+                <li>Avoid traveling alone at night if possible.</li>
+            </ul>
+            <p>By following these simple tips, you can ensure a safe and enjoyable bus travel experience.</p>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-button">Back to Home</a>
+    <div class="footer">
+        <p>&copy; 2025 Online FriendlyBus Ticket Reservation</p>
+    </div>
+
+</body>
+</html>

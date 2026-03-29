@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #28a745;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 1rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+        .buttons a {
+            text-decoration: none;
+            background-color: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease-in-out;
+            border: none;
+            text-align: center;
+            flex: 1; /* Added for even spacing */
+            margin: 0 0.5rem;
+        }
+
+        .buttons a:hover {
+            background-color: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Confirmation</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h2>Payment Successful!</h2>
+            <p><strong>Reservation ID:</strong> <span id="reservation-id"></span></p>
+            <p><strong>Name:</strong> <span id="name"></span></p>
+            <p><strong>Seat Numbers:</strong> <span id="seat-numbers"></span></p>
+            <p><strong>Total Price:</strong> <span id="total-price"></span></p>
+            <p><strong>Payment Mode:</strong> <span id="payment-mode"></span></p>
+            <p><strong>Date & Time:</strong> <span id="date-time"></span></p>
+        </div>
+        <div class="buttons">
+            <a href="index.html">Back to Home</a>
+            <a href="find.html">Back to Find</a>
+            <a href="reservation.html">Back to Reservations</a>
+            <a href="cacellation.html">Cancel ticket</a>
+        </div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById("reservation-id").textContent = params.get("reservationId");
+        document.getElementById("name").textContent = params.get("name");
+        document.getElementById("seat-numbers").textContent = params.get("seatNumbers");
+        document.getElementById("total-price").textContent = `$${params.get("totalPrice")}`;
+        document.getElementById("payment-mode").textContent = params.get("paymentMode");
+        document.getElementById("date-time").textContent = params.get("dateTime");
+    </script>
+
+    <div class="footer">
+        <p>&copy; 2025 Online FriendlyBus Ticket Reservation</p>
+    </div>
+</body>
+</html>

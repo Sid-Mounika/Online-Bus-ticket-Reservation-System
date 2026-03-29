@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 1rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+        button {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            background-color: #dc3545;
+            color: white;
+        }
+        button:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Reservations</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h2>Your Reservation Details</h2>
+            <p><strong>Reservation ID:</strong> <span id="reservation-id">Not Available</span></p>
+            <p><strong>Name:</strong> <span id="name">Not Available</span></p>
+            <p><strong>Seat Numbers:</strong> <span id="seat-numbers">Not Available</span></p>
+            <p><strong>Total Price:</strong> <span id="total-price">Not Available</span></p>
+            <p><strong>Payment Mode:</strong> <span id="payment-mode">Not Available</span></p>
+            <p><strong>Date & Time:</strong> <span id="date-time">Not Available</span></p>
+            <button id="cancel-btn">Cancel Reservation</button>
+        </div>
+    </main>
+    <script>
+        // Fetch reservation details from local storage
+        const reservationDetails = JSON.parse(localStorage.getItem("reservationDetails"));
+
+        if (reservationDetails) {
+            // Populate details if available
+            document.getElementById("reservation-id").textContent = reservationDetails.reservationId;
+            document.getElementById("name").textContent = reservationDetails.name;
+            document.getElementById("seat-numbers").textContent = reservationDetails.seatNumbers;
+            document.getElementById("total-price").textContent = `$${reservationDetails.totalPrice}`;
+            document.getElementById("payment-mode").textContent = reservationDetails.paymentMode;
+            document.getElementById("date-time").textContent = reservationDetails.dateTime;
+        }
+
+        // Navigate to cancel page on button click
+        document.getElementById("cancel-btn").addEventListener("click", () => {
+            window.location.href = "cancel.html";
+        });
+    </script>
+</body>
+</html>

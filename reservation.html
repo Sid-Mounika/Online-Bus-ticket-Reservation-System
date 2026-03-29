@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Seat Reservation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 1rem;
+        }
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .seat {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            line-height: 40px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .available {
+            background-color: #28a745;
+            color: white;
+        }
+        .selected {
+            background-color: #ffc107;
+            color: black;
+        }
+        .booked {
+            background-color: #dc3545;
+            color: white;
+            cursor: not-allowed;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bus Seat Reservation</h1>
+    </header>
+
+    <main>
+        <h2>Select Your Seats</h2>
+        <div class="seat-grid"></div>
+        <p>Selected Seats: <span id="selected-seats">None</span></p>
+        <p>Total Price: $<span id="total-price">0</span></p>
+        <button id="confirm-payment">Confirm and Pay</button>
+    </main>
+
+    <script>
+        const seatPrice = 200;
+        let selectedSeats = [];
+
+        // Retrieve booked seats from Local Storage
+        let bookedSeats = JSON.parse(localStorage.getItem("bookedSeats")) || [];
+        let busSeats = Array(40).fill("available");
+
+        // Mark booked seats as unavailable
+        bookedSeats.forEach(index => busSeats[index] = "booked");
+
+        const seatGrid = document.querySelector(".seat-grid");
+
+        function renderSeats() {
+            seatGrid.innerHTML = "";
+            busSeats.forEach((status, index) => {
+                const seat = document.createElement("div");
+                seat.classList.add("seat", status);
+                seat.textContent = `S${index + 1}`;
+                seat.dataset.index = index;
+                seatGrid.appendChild(seat);
+            });
+        }
+
+        seatGrid.addEventListener("click", (event) => {
+            const seat = event.target;
+            if (seat.classList.contains("seat") && !seat.classList.contains("booked")) {
+                const seatIndex = parseInt(seat.dataset.index, 10);
+                if (busSeats[seatIndex] === "available") {
+                    busSeats[seatIndex] = "selected";
+                    selectedSeats.push(seatIndex);
+                } else if (busSeats[seatIndex] === "selected") {
+                    busSeats[seatIndex] = "available";
+                    selectedSeats = selectedSeats.filter(index => index !== seatIndex);
+                }
+                updateSeatInfo();
+                renderSeats();
+            }
+        });
+
+        function updateSeatInfo() {
+            const selectedSeatNumbers = selectedSeats.map(index => `S${index + 1}`);
+            document.getElementById("selected-seats").textContent =
+                selectedSeatNumbers.length > 0 ? selectedSeatNumbers.join(", ") : "None";
+            document.getElementById("total-price").textContent = selectedSeatNumbers.length * seatPrice;
+        }
+
+        document.getElementById("confirm-payment").addEventListener("click", () => {
+            if (selectedSeats.length > 0) {
+                // Store booked seats in Local Storage
+                bookedSeats = [...bookedSeats, ...selectedSeats];
+                localStorage.setItem("bookedSeats", JSON.stringify(bookedSeats));
+
+                // Generate reservation details
+                const selectedSeatNumbers = selectedSeats.map(index => `S${index + 1}`).join(",");
+                const totalPrice = selectedSeats.length * seatPrice;
+                const reservationId = `RES-${Date.now()}`;
+
+                // Redirect to the payment page with details as query parameters
+                window.location.href = `payment.html?reservationId=${encodeURIComponent(reservationId)}&selectedSeats=${encodeURIComponent(selectedSeatNumbers)}&totalPrice=${encodeURIComponent(totalPrice)}`;
+            } else {
+                alert("Please select at least one seat.");
+            }
+        });
+
+        renderSeats();
+    </script>
+</body>
+</html>

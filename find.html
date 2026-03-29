@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      margin-bottom: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 15px;
+      border-radius: 8px;
+    }
+    input, button {
+      margin: 5px;
+      padding: 10px;
+      font-size: 16px;
+    }
+   button {
+      cursor: pointer;
+      background-color: #ff9800;
+      color: white;
+    }
+    button:hover {
+      background-color: #e68a00;
+    }    .bus-list {
+      margin-top: 20px;
+    }
+    .bus {
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+      display: flex;
+      align-items: center;
+    }
+    .bus img {
+      width:auto;
+      height: auto;
+      margin-right: 15px;
+      border-radius: 5px;
+    }
+    .bus-list {
+      margin-top: 20px;
+    }
+    .bus-details {
+      flex: 1;
+    }
+    .bus-actions {
+      text-align: right;
+    }
+ h1 {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Find Available Buses</h1>
+  <form id="searchForm">
+    <input type="text" id="source" placeholder="Enter Source" required />
+    <input type="text" id="destination" placeholder="Enter Destination" required />
+    <button type="submit">Search Buses</button>
+  </form>
+  <div id="busList" class="bus-list"></div>
+
+  <script>
+    const buses = [
+    { name: "Chennai Express", img: "https://static.vecteezy.com/system/resources/thumbnails/029/305/778/small/moving-forward-bus-travels-on-road-embracing-travel-time-ambiance-ai-generated-photo.jpg", source: "Nellore", destination: "Tirupati", timeSlot: "08:00 AM - 11:00 AM" },
+      { name: "Express Line", img: "https://static.vecteezy.com/system/resources/previews/037/470/116/non_2x/ai-generated-touristic-coach-bus-on-highway-road-intercity-regional-domestic-transportation-driving-urban-modern-tour-traveling-travel-journey-ride-moving-transport-concept-public-comfortable-photo.jpg", source: "Tirupati", destination: "Vizag", timeSlot: "06:00 AM - 11:00 PM" },
+      { name: "City Express",img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRtE4qR1i9JS0vh0ZnLhOUoIMxKDeJKaKWO6YUOsxHngxFjwFQCVVDJ2GgXxnk_kC8NJI&usqp=CAU", source: "Vizag", destination: "Nellore" ,timeSlot: "10:00 AM - 3:00PM"},
+      { name: "Pioneer Express",img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRtE4qR1i9JS0vh0ZnLhOUoIMxKDeJKaKWO6YUOsxHngxFjwFQCVVDJ2GgXxnk_kC8NJI&usqp=CAU", source: "Bhimavaram", destination: "Vizag",timeSlot: "11:00 PM - 5:00 AM" },
+      { name: "Express Line",img: "https://static.vecteezy.com/system/resources/previews/037/470/116/non_2x/ai-generated-touristic-coach-bus-on-highway-road-intercity-regional-domestic-transportation-driving-urban-modern-tour-traveling-travel-journey-ride-moving-transport-concept-public-comfortable-photo.jpg", source: "Tirupati", destination: "Vijayanagaram",timeSlot: "08:00 PM - 6:00 AM" },
+      { name: "Pioneer Express",img: "https://t3.ftcdn.net/jpg/05/70/65/04/360_F_570650424_yUIcZ8w0QHRe5aXwwk48LjnJ7u326Kj4.jpg", source: "Tirupati", destination: "Vizag",timeSlot: "04:00 AM - 12:00 PM"},
+      { name: "Sunshine Express",img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Vijayanagaram", destination: "Vijayawada",timeSlot: "08:00 AM - 04:00 PM" },
+      { name: "Pioneer Express",img: "https://t3.ftcdn.net/jpg/05/70/65/04/360_F_570650424_yUIcZ8w0QHRe5aXwwk48LjnJ7u326Kj4.jpg", source: "Tirupati", destination: "Nellore",timeSlot: "03:00 AM - 06:00 AM" },
+      { name: "Express Line",img: "https://static.vecteezy.com/system/resources/previews/037/470/116/non_2x/ai-generated-touristic-coach-bus-on-highway-road-intercity-regional-domestic-transportation-driving-urban-modern-tour-traveling-travel-journey-ride-moving-transport-concept-public-comfortable-photo.jpg", source: "chennai", destination: "Bhimavaram",timeSlot: "09:00 AM - 09:00 PM"},
+      { name: "Chennai Express",img: "https://static.vecteezy.com/system/resources/thumbnails/029/305/778/small/moving-forward-bus-travels-on-road-embracing-travel-time-ambiance-ai-generated-photo.jpg",source: "Tirupati", destination: "Vizag",timeSlot: "04:00 PM - 05:00 AM" },
+      { name: "Express Line",img:"https://static.vecteezy.com/system/resources/previews/037/470/116/non_2x/ai-generated-touristic-coach-bus-on-highway-road-intercity-regional-domestic-transportation-driving-urban-modern-tour-traveling-travel-journey-ride-moving-transport-concept-public-comfortable-photo.jpg", source: "Chittor", destination: "Vijayawada",timeSlot: "08:30 PM - 04:30 AM" },
+      { name: "Silver Line",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Tirupati", destination: "Nellore",timeSlot: "09:00 PM - 12:00 AM" },
+      { name: "Sunrise Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFsFuIJsbqKOdb0xH7-zHhvYTVA3aP4Ml87shXfnEijSN_6MxkjXX84sezTy8MP2kutmQ&usqp=CAU", source: "Ongole", destination: "Tirupati",timeSlot: "10:00 AM - 03:00  PM" },
+      { name: "City Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Palasa", destination: "Tirupati",timeSlot: "08:00 AM - 07:30 AM" },
+      { name: "City Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Srikakulam", destination: "Tirupati",timeSlot: "06:00 AM - 02:00 PM" },
+      { name: "Pioneer Express",img:"https://t3.ftcdn.net/jpg/05/70/65/04/360_F_570650424_yUIcZ8w0QHRe5aXwwk48LjnJ7u326Kj4.jpg", source: "Tirupati", destination: "Banglore",timeSlot: "09:00 PM - 02:00 AM" },
+      { name: "City Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Tirupati", destination: "Chennai",timeSlot: "06:00 AM - 11:00 AM" },
+      { name: "Sunshine Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFsFuIJsbqKOdb0xH7-zHhvYTVA3aP4Ml87shXfnEijSN_6MxkjXX84sezTy8MP2kutmQ&usqp=CAU", source: "Tirupati", destination: "Bhimavaram",timeSlot: "06:00 AM - 02:00 PM" },
+      { name: "City Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Nellore", destination: "vijayawada",timeSlot: "06:00 AM - 02:00 PM" },
+      { name: "Mega Bus Tours",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTef3TFtpsKr2_QAicN6uEXI2oVlTBRkt9SSLdmBCmIuUM2JHen-LlaI2xKRSnuh8ORI4&usqp=CAU", source: "Tirupati", destination: "Srikakulam",timeSlot: "06:00 AM - 05:00 AM" },
+      { name: "Mega Bus Tours",img:"https://5.imimg.com/data5/SELLER/Default/2023/3/295662418/NL/KZ/HN/187027653/volvo-bus-services.jpg", source: "Nellore", destination: "Guntur",timeSlot: "11:00 AM - 02:00 PM" },
+      { name: "Chennai Express",img:"https://static.vecteezy.com/system/resources/thumbnails/029/305/778/small/moving-forward-bus-travels-on-road-embracing-travel-time-ambiance-ai-generated-photo.jpg", source: "Chittor", destination: "Guntur",timeSlot: "11:45 AM - 06:00 PM" },
+      { name: "Express Line",img:"https://static.vecteezy.com/system/resources/previews/037/470/116/non_2x/ai-generated-touristic-coach-bus-on-highway-road-intercity-regional-domestic-transportation-driving-urban-modern-tour-traveling-travel-journey-ride-moving-transport-concept-public-comfortable-photo.jpg", source: "Tirupati", destination: "Vijayawada",timeSlot: "06:00 AM - 02:00 PM" },
+      { name: "Metro Liner",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV8z1Vn6tAgG_ozVYtu4fJS9nh4cUjQvuVCgQyOl2RMT96TKaopzHCGSVSr6i-0Gknzdk&usqp=CAU", source: "Banglore", destination: "Srikakulam", timeSlot: "08:00 AM - 7:45 AM" },
+      { name: "Sunshine Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFsFuIJsbqKOdb0xH7-zHhvYTVA3aP4Ml87shXfnEijSN_6MxkjXX84sezTy8MP2kutmQ&usqp=CAU", source: "Bhimavaram", destination: "vijayawada",timeSlot: "09:00 AM - 11:00 AM"  },
+      { name: "City Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo0500LxnH7BtoesVN6MuxuvHz3ngjzC1mqmvocOrTKoLNHe1VyOQfE8Um0dZaA6AfZk4&usqp=CAU", source: "Nellore", destination: "Vijayanagaram" ,timeSlot: "11:00 PM - 6:00 PM" },
+      { name: "Morning Glory",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfi_udo2eX8rnBs_5RNy-DX5wNJ3KKNyLaPRoOJHf4ZiZFeOtVxGlyAFMpdq-pGz8OGY&usqp=CAU", source: "Vijayanagaram", destination: "Nellore",timeSlot: "06:00 AM - 11:00 PM"  },
+      { name: "Silver Line",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRtE4qR1i9JS0vh0ZnLhOUoIMxKDeJKaKWO6YUOsxHngxFjwFQCVVDJ2GgXxnk_kC8NJI&usqp=CAU", source: "Srikakulam", destination: "Nellore",timeSlot: "09:00 AM - 09:00 PM"  },
+      { name: "Royal Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFE5ZbAK5QaLxshl0HLAgNHYHnI4v0Qo7IO7U2qAS-ThSluRe8KSYnWGuUk7NTxR5h0Og&usqp=CAU", source: "Tirupati", destination: "Madanapalli",timeSlot: "04:20 pM - 6:30:00 PM"  },
+      { name: "Morning Glory",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfi_udo2eX8rnBs_5RNy-DX5wNJ3KKNyLaPRoOJHf4ZiZFeOtVxGlyAFMpdq-pGz8OGY&usqp=CAU", source: "Hyderabad", destination: "Tirupati", timeSlot: "04:00 AM - 03:00 aM" },
+      { name: "Chennai Express",img:"https://static.vecteezy.com/system/resources/thumbnails/029/305/778/small/moving-forward-bus-travels-on-road-embracing-travel-time-ambiance-ai-generated-photo.jpg", source: "Srikakulam", destination: "Hyderabad" ,timeSlot: "07:00 AM - 07:00 PM" },
+      { name: "Express Line",img:"https://static.vecteezy.com/system/resources/previews/037/470/116/non_2x/ai-generated-touristic-coach-bus-on-highway-road-intercity-regional-domestic-transportation-driving-urban-modern-tour-traveling-travel-journey-ride-moving-transport-concept-public-comfortable-photo.jpg", source: "Vijayanagaram", destination: "Nellore" ,timeSlot: "12:00 AM - 7:00 PM" },
+      { name: "Mega Bus Tours",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTef3TFtpsKr2_QAicN6uEXI2oVlTBRkt9SSLdmBCmIuUM2JHen-LlaI2xKRSnuh8ORI4&usqp=CAU", source: "Tirupati", destination: "Hyderabad" ,timeSlot: "04:20 PM - 4:10 PM"},
+      { name: "Sunshine Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFsFuIJsbqKOdb0xH7-zHhvYTVA3aP4Ml87shXfnEijSN_6MxkjXX84sezTy8MP2kutmQ&usqp=CAU", source: "Tirupati", destination: "Srikakulam" ,timeSlot: "04:20 PM - 6:30 AM"},
+      { name: "Night Rider",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKPlWRGvEHhveEkn9LXm2GcbgBLU4iD-VmswpiYfRJOFiKx_BUiD5quYoOm7MaMimAl00&usqp=CAU", source: "Hyderabad", destination: "Guntur",timeSlot: "09:00 AM - 09:00 PM"  },
+      { name: "Metro Liner",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV8z1Vn6tAgG_ozVYtu4fJS9nh4cUjQvuVCgQyOl2RMT96TKaopzHCGSVSr6i-0Gknzdk&usqp=CAU", source: "Tirupati", destination: "Madanapalli",timeSlot: "09:00 AM - 10:00 AM"  },
+      { name: "Royal Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFE5ZbAK5QaLxshl0HLAgNHYHnI4v0Qo7IO7U2qAS-ThSluRe8KSYnWGuUk7NTxR5h0Og&usqp=CAU", source: "Srikakulam", destination: "Guntur",timeSlot: "08:00 AM - 09:00 PM"  },
+      { name: "Morning Glory",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfi_udo2eX8rnBs_5RNy-DX5wNJ3KKNyLaPRoOJHf4ZiZFeOtVxGlyAFMpdq-pGz8OGY&usqp=CAU", source: "Tirupati", destination: "Vijayawada",timeSlot: "09:00 AM - 09:00 PM"  },
+      { name: "Morning Glory",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfi_udo2eX8rnBs_5RNy-DX5wNJ3KKNyLaPRoOJHf4ZiZFeOtVxGlyAFMpdq-pGz8OGY&usqp=CAU", source: "Nellore", destination: "Tiruchanur" ,timeSlot: "05:00 PM - 09:00 PM" },
+      { name: "Night Rider",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKPlWRGvEHhveEkn9LXm2GcbgBLU4iD-VmswpiYfRJOFiKx_BUiD5quYoOm7MaMimAl00&usqp=CAU", source: "Chittor", destination: "Tirupati" ,timeSlot: "09:00 AM - 10:00 AM" },
+      { name: "Sunrise Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFsFuIJsbqKOdb0xH7-zHhvYTVA3aP4Ml87shXfnEijSN_6MxkjXX84sezTy8MP2kutmQ&usqp=CAU", source: "Tiruchanur", destination: "Tiruchanur",timeSlot: "09:00 AM - 09:00 PM"  },
+      { name: "Royal Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFE5ZbAK5QaLxshl0HLAgNHYHnI4v0Qo7IO7U2qAS-ThSluRe8KSYnWGuUk7NTxR5h0Og&usqp=CAU", source: "Eluru", destination: "Vizag" },
+      { name: "Morning Glory",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfi_udo2eX8rnBs_5RNy-DX5wNJ3KKNyLaPRoOJHf4ZiZFeOtVxGlyAFMpdq-pGz8OGY&usqp=CAU", source: "Tiruchanur", destination: "Guntur" ,timeSlot: "11:00 AM - 03:00 PM" },
+      { name: "Sunshine Express",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFsFuIJsbqKOdb0xH7-zHhvYTVA3aP4Ml87shXfnEijSN_6MxkjXX84sezTy8MP2kutmQ&usqp=CAU", source: "Chittor", destination: "Srikakulam",timeSlot: "09:00 AM - 08:30 AM"  },
+      { name: "Royal Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFE5ZbAK5QaLxshl0HLAgNHYHnI4v0Qo7IO7U2qAS-ThSluRe8KSYnWGuUk7NTxR5h0Og&usqp=CAU", source: "Madanapalli", destination: "chennai",timeSlot: "09:00 AM - 12:00 PM" },
+      { name: "Night Rider",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKPlWRGvEHhveEkn9LXm2GcbgBLU4iD-VmswpiYfRJOFiKx_BUiD5quYoOm7MaMimAl00&usqp=CAU", source: "Guntur", destination: "Chittor",timeSlot: "12:00 pM - 11:00 PM"  },
+      { name: "Morning Glory",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfi_udo2eX8rnBs_5RNy-DX5wNJ3KKNyLaPRoOJHf4ZiZFeOtVxGlyAFMpdq-pGz8OGY&usqp=CAU", source: "Nellore", destination: "Vizag" },
+      { name: "Silver Line",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFE5ZbAK5QaLxshl0HLAgNHYHnI4v0Qo7IO7U2qAS-ThSluRe8KSYnWGuUk7NTxR5h0Og&usqp=CAU", source: "Vijayawada", destination: "Tirupati",timeSlot: "09:00 AM - 05:00 PM"  },
+      { name: "Royal Travels",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFE5ZbAK5QaLxshl0HLAgNHYHnI4v0Qo7IO7U2qAS-ThSluRe8KSYnWGuUk7NTxR5h0Og&usqp=CAU", source: "Chittor", destination: "Madanapalli" ,timeSlot: "09:00 AM - 11:00 AM" },
+      { name: "Night Rider",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKPlWRGvEHhveEkn9LXm2GcbgBLU4iD-VmswpiYfRJOFiKx_BUiD5quYoOm7MaMimAl00&usqp=CAU", source: "Srikakulam", destination: "Nellore",timeSlot: "09:00 AM - 11:00 PM"  },
+   
+    ];
+
+    const searchForm = document.getElementById("searchForm");
+    const busList = document.getElementById("busList");
+
+    function displayBuses(filteredBuses) {
+      busList.innerHTML = ""; // Clear previous results
+      if (filteredBuses.length === 0) {
+        busList.innerHTML = "<p>No buses found for the given route.</p>";
+        return;
+      }
+
+      filteredBuses.forEach(bus => {
+        const busDiv = document.createElement("div");
+        busDiv.className = "bus";
+
+        busDiv.innerHTML = `
+          <img src="${bus.img}" alt="${bus.name}">
+          <div class="bus-details">
+            <h3>${bus.name}</h3>
+            <p><strong>Source:</strong> ${bus.source}</p>
+            <p><strong>Destination:</strong> ${bus.destination}</p>
+            <p><strong>Time Slot:</strong>${bus.timeSlot}
+          </div>
+          <div class="bus-actions">
+            <button onclick="navigateToReservation('${bus.name}', '${bus.source}', '${bus.destination}','${bus.timeSlot}')">Select Seat and Pay</button>
+          </div>
+        `;
+
+        busList.appendChild(busDiv);
+      });
+    }
+
+    function navigateToReservation(name, source, destination) {
+      const url = `reservation.html?name=${encodeURIComponent(name)}&source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}`;
+      window.location.href = url;
+    }
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const source = document.getElementById("source").value.trim().toLowerCase();
+      const destination = document.getElementById("destination").value.trim().toLowerCase();
+
+      const filteredBuses = buses.filter(bus =>
+        bus.source.toLowerCase() === source &&
+        bus.destination.toLowerCase() === destination
+      );
+
+      displayBuses(filteredBuses);
+    });
+  </script>
+</body>
+</html>

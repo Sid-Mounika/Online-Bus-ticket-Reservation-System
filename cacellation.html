@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Bus Seat Reservation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        main {
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .success-message {
+            color: green;
+            font-weight: bold;
+            display: none;
+        }
+
+        .error-message {
+            color: red;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cancel Bus Seat Reservation</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Cancellation Request</h2>
+            <form id="cancellation-form">
+                <label for="reservation-id">Reservation ID</label>
+                <input type="text" id="reservation-id" placeholder="Enter your reservation ID" required>
+
+                <label for="cancellation-reason">Reason for Cancellation</label>
+                <textarea id="cancellation-reason" placeholder="Please provide a reason for cancellation" required></textarea>
+
+                <button type="submit">Submit Cancellation</button>
+                <button type="submit"><a href="index.html">Back to home</a></button>
+            </form>
+
+            <p class="success-message" id="success-message">Your reservation has been successfully canceled.</p>
+            <p class="error-message" id="error-message">There was an error with the cancellation. Please try again.</p>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('cancellation-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const reservationId = document.getElementById('reservation-id').value.trim();
+            const reason = document.getElementById('cancellation-reason').value.trim();
+
+            // Check if both fields are provided
+            if (reservationId && reason) {
+                // In a real-world scenario, you'd send this data to the server for processing (e.g., via fetch() or AJAX)
+                // For this example, let's simulate a successful cancellation process.
+
+                // Simulating successful cancellation
+                console.log(`Cancellation request for Reservation ID: ${reservationId}, Reason: ${reason}`);
+
+                // Show success message
+                document.getElementById('success-message').style.display = 'block';
+                document.getElementById('error-message').style.display = 'none';
+
+                // Clear the form fields
+                document.getElementById('reservation-id').value = '';
+                document.getElementById('cancellation-reason').value = '';
+            } else {
+                // Show error message if fields are not filled
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('success-message').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Services</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+            grid-gap: 20px;
+            justify-content: center;
+            flex-grow: 1; /* Allow container to take up available space */
+        }
+        .service {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .service img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .service h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .service p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .back-button {
+          display: block;
+          margin: 20px auto;
+          padding: 10px 20px;
+          background-color: #007bff;
+          color: white;
+          text-decoration: none;
+          border-radius: 5px;
+          text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Our Bus Services</h1>
+    </div>
+
+    <div class="services-container">
+
+        <div class="service">
+            <img src="https://media.istockphoto.com/id/1197014116/photo/travel-company-bus.jpg?s=2048x2048&w=is&k=20&c=cp4YNnYEn0CbZFmvqmFqyTNd-9IuqR7h4e2YZnU92J8=" alt="Luxury Buses">
+            <h2>Luxury Buses</h2>
+            <p>Experience comfortable travel in our luxurious buses with reclining seats, air conditioning, and onboard entertainment.</p>
+        </div>
+
+        <div class="service">
+            <img src="bus2.jpg" alt="Express Buses">
+            <h2>Express Buses</h2>
+            <p>Reach your destination quickly and efficiently with our express bus services covering major routes.</p>
+        </div>
+
+        <div class="service">
+            <img src="bus3.jpg" alt="Night Services">
+            <h2>Night Services</h2>
+            <p>Travel overnight and save time with our reliable night bus services. Comfortable and safe for long journeys.</p>
+        </div>
+
+        <div class="service">
+            <img src="bus4.jpg" alt="Local Services">
+            <h2>Local Services</h2>
+            <p>Affordable and convenient local bus services connecting towns and villages within the region.</p>
+        </div>
+
+        </div>
+    <a href="index.html" class="back-button">Back to Home</a>
+     <div class="footer">
+        <p>&copy; 2023 Bus Ticket Reservation</p>
+    </div>
+
+</body>
+</html>

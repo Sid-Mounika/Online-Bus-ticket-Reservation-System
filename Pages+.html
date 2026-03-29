@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .case-studies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-gap: 20px;
+            flex-grow: 1;
+            max-width: 1200px;
+            margin: 20px auto; /* Added margin for spacing */
+            padding: 20px; /* Added padding for spacing */
+        }
+        .case-study {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out; /* Added transition for hover effect */
+        }
+        .case-study:hover {
+            transform: scale(1.02); /* Slight scale on hover */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Increased shadow on hover */
+        }
+        .case-study img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: block;
+        }
+        .case-study h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .case-study p {
+            color: #666;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .back-button {
+          display: block;
+          margin: 20px auto;
+          padding: 10px 20px;
+          background-color: #007bff;
+          color: white;
+          text-decoration: none;
+          border-radius: 5px;
+          text-align: center;
+        }
+
+        /* Styles for the modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5); /* Semi-transparent background */
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; /* Adjust top margin as needed */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px; /* Set a maximum width for the modal */
+            border-radius: 8px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-content img{
+          max-width: 100%;
+          height: auto;
+          display: block;
+          margin: 0 auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Case Studies</h1>
+    </div>
+
+    <div class="case-studies-container">
+        <div class="case-study" onclick="openModal('case1')">
+            <img src="case1.jpg" alt="Case Study 1">
+            <h2>Increased Bookings by 30%</h2>
+            <p>Brief summary of Case Study 1...</p>
+        </div>
+
+        <div class="case-study" onclick="openModal('case2')">
+            <img src="case2.jpg" alt="Case Study 2">
+            <h2>Improved Customer Satisfaction</h2>
+            <p>Brief summary of Case Study 2...</p>
+        </div>
+
+        <div class="case-study" onclick="openModal('case3')">
+            <img src="case3.jpg" alt="Case Study 3">
+            <h2>Streamlined Operations</h2>
+            <p>Brief summary of Case Study 3...</p>
+        </div>
+    </div>
+
+    <div id="case1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('case1')">&times;</span>
+            <img src="case1.jpg" alt="Case Study 1">
+            <h2>Increased Bookings by 30% for XYZ Bus Company</h2>
+            <p>We implemented a new online booking system for XYZ Bus Company, resulting in a 30% increase in online bookings within the first quarter. Our user-friendly interface and streamlined booking process significantly improved customer satisfaction and boosted revenue. We achieved this by focusing on mobile responsiveness, a simplified checkout process, and targeted online marketing campaigns. We also integrated a real-time analytics dashboard, enabling them to track booking trends and make data-driven decisions. This comprehensive approach led to a substantial return on investment for XYZ Bus Company.</p>
+        </div>
+    </div>
+
+    <div id="case2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('case2')">&times;</span>
+            <img src="case2.jpg" alt="Case Study 2">
+            <h2>Improved Customer Satisfaction for ABC Travels</h2>
+            <p>ABC Travels faced challenges with long queues and manual ticketing processes. We developed a comprehensive online reservation system that eliminated these issues, leading to a significant improvement in customer satisfaction scores. The system also provided real-time seat availability and allowed customers to choose their preferred seats, enhancing their overall travel experience. Furthermore, we implemented a customer feedback system that allowed ABC Travels to gather valuable insights and continuously improve their services.</p>
+        </div>
+    </div>
+
+    <div id="case3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('case3')">&times;</span>
+            <img src="case3.jpg" alt="Case Study 3">
+            <h2>Streamlined Operations for 123 Bus Lines</h2>
+            <p>For 123 Bus Lines, we created a system that automated their ticketing, scheduling, and reporting processes. This significantly reduced administrative overhead and improved operational efficiency. The system also provided valuable data insights, allowing 123 Bus Lines to optimize their routes and schedules based on demand. The automated reporting features streamlined their accounting and financial processes, saving them significant time and resources.</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-button">Back to Home</a>
+    <div class="footer">
+        <p>&copy; 2023 Bus Ticket Reservation</p>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+        // Close modal if clicked outside the content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

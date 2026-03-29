@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 1rem;
+        }
+        input, select {
+            display: block;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            width: 100%;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Payment</h1>
+    </header>
+
+    <main>
+        <h2>Complete Your Payment</h2>
+        <form id="payment-form">
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <input type="text" id="seat-numbers" readonly>
+            <input type="text" id="total-price" readonly>
+            <select id="payment-mode" required>
+                <option value="">Select Payment Mode</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="UPI">UPI</option>
+            </select>
+            <button type="submit">Pay</button>
+        </form>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const reservationId = params.get("reservationId");
+        const selectedSeats = params.get("selectedSeats");
+        const totalPrice = params.get("totalPrice");
+
+        document.getElementById("seat-numbers").value = selectedSeats;
+        document.getElementById("total-price").value = `$${totalPrice}`;
+
+        document.getElementById("payment-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const paymentMode = document.getElementById("payment-mode").value;
+
+            if (name && paymentMode) {
+                const dateTime = new Date().toLocaleString();
+                const confirmationUrl = `confirmation.html?name=${encodeURIComponent(name)}&seatNumbers=${encodeURIComponent(selectedSeats)}&totalPrice=${encodeURIComponent(totalPrice)}&paymentMode=${encodeURIComponent(paymentMode)}&dateTime=${encodeURIComponent(dateTime)}&reservationId=${encodeURIComponent(reservationId)}`;
+                window.location.href = confirmationUrl;
+            } else {
+                alert("Please fill in all fields.");
+            }
+        });
+    </script>
+</body>
+</html>

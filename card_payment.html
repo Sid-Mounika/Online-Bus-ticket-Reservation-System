@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #28a745;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 1rem;
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: flex-start; /* Align container to the top */
+            box-sizing: border-box;
+        }
+        .form-container {
+            width: 90%; /* Default width for smaller screens */
+            max-width: 400px; /* Restrict max width for larger screens */
+            padding: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        input {
+            display: block;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Card Payment</h1>
+    </header>
+    <main>
+        <div class="form-container">
+            <h2>Enter Your Card Details</h2>
+            <form id="card-payment-form">
+                <input type="text" id="card-number" placeholder="Card Number" required>
+                <input type="text" id="card-holder-name" placeholder="Cardholder Name" required>
+                <input type="month" id="expiry-date" required>
+                <input type="text" id="cvv" placeholder="CVV" required>
+                <button type="submit">Pay</button>
+            </form>
+        </div>
+    </main>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get("name");
+        const seatNumbers = params.get("seatNumbers");
+        const totalPrice = params.get("totalPrice");
+        const paymentMode = params.get("paymentMode");
+        const reservationId = params.get("reservationId");
+
+        document.getElementById("card-payment-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            // Simulate payment processing or navigate to confirmation
+            const confirmationUrl = `confirmation.html?name=${encodeURIComponent(name)}&seatNumbers=${encodeURIComponent(seatNumbers)}&totalPrice=${encodeURIComponent(totalPrice)}&paymentMode=${encodeURIComponent(paymentMode)}&reservationId=${encodeURIComponent(reservationId)}`;
+            window.location.href = confirmationUrl;
+        });
+    </script>
+</body>
+</html>

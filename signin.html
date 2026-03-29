@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Task Management Application</title>
+    <style>
+        /* Basic styling for the signup page */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 50px;
+        }
+
+        .signup-container {
+            width: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .error-message {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Signup</h1>
+
+    <div class="signup-container">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button onclick="handleSignup()">Signup</button>
+        <p class="error-message" id="error-message"></p>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+
+    <script>
+        // Users array for demonstration (stored in localStorage)
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+
+        function handleSignup() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // Check if all fields are filled
+            if (!name || !email || !password) {
+                errorMessage.textContent = "All fields are required.";
+                return;
+            }
+
+            // Check if the email already exists
+            const userExists = users.some(u => u.email === email);
+
+            if (userExists) {
+                errorMessage.textContent = "Email is already registered.";
+            } else {
+                // Add new user
+                users.push({ name, email, password });
+                localStorage.setItem('users', JSON.stringify(users)); // Save users to local storage
+                window.location.href = 'login.html'; // Redirect to login
+            }
+        }
+    </script>
+
+</body>
+
+</html>
